@@ -4,26 +4,29 @@
 
 self.addEventListener("push", function(event) {
   let payload = {};
+
   if (event.data) {
     try {
       payload = event.data.json();
     } catch (_) {
-      payload = {
-        title: "Danygama Games",
-        body: event.data.text()
-      };
+      payload = { body: event.data.text() };
     }
   }
 
   const title = payload.title || "Danygama Games";
+
   const options = {
-    body: payload.body || "Una taarifa mpya kutoka Danygama Games.",
+    body: payload.body || payload.message ||
+      "Kuna taarifa mpya kutoka Danygama Games.",
+
     icon: payload.icon || "./favicon.png",
     badge: payload.badge || "./favicon.png",
+
     data: {
-      url: payload.url || self.registration.scope
+      url: payload.url || "./"
     },
-    renotify: true,
+
+    renotify: false,
     tag: payload.tag || "danygama-games-notification"
   };
 
@@ -35,25 +38,31 @@ self.addEventListener("push", function(event) {
 self.addEventListener("notificationclick", function(event) {
   event.notification.close();
 
-  const targetUrl = new URL(
-    (event.notification.data && event.notification.data.url) ||
-    self.registration.scope,
+  const target = new URL(
+    event.notification.data && event.notification.data.url
+      ? event.notification.data.url
+      : "./",
     self.location.origin
-  ).href;
+  );
+
+  if (target.origin !== self.location.origin) {
+    target.href = self.registration.scope;
+  }
 
   event.waitUntil(
     clients.matchAll({
       type: "window",
       includeUncontrolled: true
-    }).then(function(clientList) {
-      for (const client of clientList) {
-        if (client.url === targetUrl && "focus" in client) {
+    }).then(function(windowClients) {
+
+      for (const client of windowClients) {
+        if (new URL(client.url).origin === self.location.origin) {
+          client.navigate(target.href);
           return client.focus();
         }
       }
-      if (clients.openWindow) {
-        return clients.openWindow(targetUrl);
-      }
+
+      return clients.openWindow(target.href);
     })
   );
 });
