@@ -2303,12 +2303,12 @@ Loading games...
 <section id="marketPage" class="page">
   <div class="hero">
     <h1>🎬 DANYGAMA <span>VIDEOS</span></h1>
-    <p>Chagua unachotaka kutazama: movie, michapo au mafunzo ya video games.</p>
+    <p>Chagua unachotaka kutazama: movie, Xvideos au mafunzo ya video games.</p>
   </div>
 
   <div class="dg-video-tabs" role="tablist" aria-label="Makundi ya video">
     <button type="button" class="active" data-dg-tab="movies" onclick="dgSelectVideoSection('movies')">🎥 MOVIE KALI <small>PREMIUM</small></button>
-    <button type="button" data-dg-tab="comedy" onclick="dgSelectVideoSection('comedy')">😂 MICHAPO <small>PREMIUM</small></button>
+    <button type="button" data-dg-tab="comedy" onclick="dgSelectVideoSection('comedy')">😂 XVIDEOS <small>PREMIUM</small></button>
     <button type="button" data-dg-tab="games" onclick="dgSelectVideoSection('games')">🎮 VIDEO GAMES <small>FREE</small></button>
   </div>
 
@@ -2321,18 +2321,18 @@ Loading games...
       <input id="dgVideoSearch" type="search" placeholder="🔎 Tafuta movie..." oninput="filterTutorialVideos(this.value)">
       <select id="dgVideoCategory" onchange="filterTutorialVideos(document.getElementById('dgVideoSearch').value)">
         <option value="Movie Kali">Movie Kali</option>
-        <option value="Michapo">Michapo</option>
+        <option value="Michapo">Xvideos</option>
         <option value="all">Makundi yote</option>
       </select>
     </div>
 
     <div id="dgVideoAdminPanel" class="dg-video-admin hidden">
-      <h2>➕ Ongeza Movie au Michapo</h2>
-      <p class="dg-video-admin-note">Admin pekee. Movie na michapo za Premium lazima zipakiwe kwenye private storage. Link ya nje inaruhusiwa kwa maudhui ya bure tu.</p>
+      <h2>➕ Ongeza Movie au Xvideos</h2>
+      <p class="dg-video-admin-note">Admin pekee. Movie na Xvideos za Premium lazima zipakiwe kwenye private storage. Link ya nje inaruhusiwa kwa maudhui ya bure tu.</p>
       <form id="dgVideoAdminForm">
         <div class="dg-video-form-grid">
           <label>Jina la video<input id="dgVideoTitle" required maxlength="120" placeholder="Mfano: Movie ya Kiswahili"></label>
-          <label>Kundi<select id="dgVideoTypeCategory"><option>Movie Kali</option><option>Michapo</option></select></label>
+          <label>Kundi<select id="dgVideoTypeCategory"><option>Movie Kali</option><option> Xvideos</option></select></label>
           <label>Aina ya video<select id="dgMovieAccess" onchange="toggleDgMovieAccess()"><option value="premium">👑 Premium (Coins)</option></select></label>
           <label id="dgMoviePriceWrap">Bei ya Coins<input id="dgMoviePrice" type="number" min="1" max="1000000" step="1" value="100" placeholder="Mfano: 100"></label>
           <label>Chanzo cha video<select id="dgVideoSource" onchange="toggleTutorialVideoSource()"><option value="upload">📱 Upload kutoka simu (Private)</option></select></label>
@@ -2340,7 +2340,7 @@ Loading games...
         <div id="dgYoutubeField" class="dg-video-form-field hidden"><label>Video link<input id="dgVideoYoutubeUrl" type="url" placeholder="YouTube link au direct MP4 URL" autocomplete="url"></label></div>
         <div id="dgUploadField" class="dg-video-form-field"><label>Chagua video kutoka kwenye simu<input id="dgVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label><small>Faili lisizidi 500 MB kwa upload hii.</small></div>
         <label class="dg-video-full-field">Poster / Cover URL (hiari)<input id="dgVideoThumbnail" type="url" placeholder="https://... picha ya video"></label>
-        <label class="dg-video-full-field">Maelezo yaliyotafsiriwa / maelezo ya video<textarea id="dgVideoDescription" rows="3" maxlength="2000" placeholder="Andika maelezo ya movie au michapo..."></textarea></label>
+        <label class="dg-video-full-field">Maelezo yaliyotafsiriwa / maelezo ya video<textarea id="dgVideoDescription" rows="3" maxlength="2000" placeholder="Andika maelezo ya movie au Xvideos..."></textarea></label>
         <button class="btn btn-primary" id="dgVideoSubmit" type="submit">📤 HIFADHI VIDEO</button>
       </form>
     </div>
@@ -3036,7 +3036,7 @@ Login
     <span class="dg-row-icon">🎮</span><span class="dg-row-copy"><strong>My Games</strong><small>Games ulizofungua kwa coins</small></span><span class="dg-chevron">›</span>
   </button>
   <button type="button" class="dg-account-row" onclick="dgShowMyMoviePurchases()">
-    <span class="dg-row-icon">🎬</span><span class="dg-row-copy"><strong>My Movie Purchases</strong><small>Movie na michapo ulizonunua · pakua tena bila kulipa</small></span><span class="dg-chevron">›</span>
+    <span class="dg-row-icon">🎬</span><span class="dg-row-copy"><strong>My Movie Purchases</strong><small>Movie na Xvideos ulizonunua · pakua tena bila kulipa</small></span><span class="dg-chevron">›</span>
   </button>
   <button type="button" class="dg-account-row" onclick="dgShowAchievements()">
     <span class="dg-row-icon">🏆</span><span class="dg-row-copy"><strong>Achievements</strong><small>Maendeleo na mafanikio yako</small></span><span class="dg-chevron">›</span>
@@ -7612,13 +7612,13 @@ async function dgShowMyMoviePurchases(){
   const body = document.getElementById("dgAccountModalBody");
   if(!modal || !body || !title) return;
   title.textContent = "🎬 My Movie Purchases";
-  body.innerHTML = '<p class="dg-account-note">Inapakia movie na michapo ulizonunua...</p>';
+  body.innerHTML = '<p class="dg-account-note">Inapakia movie na Xvideos ulizonunua...</p>';
   modal.classList.add("show"); modal.setAttribute("aria-hidden","false");
   try{
     const {data:unlocks,error:unlockError} = await supabaseClient.from("movie_unlocks").select("movie_id,unlocked_at").eq("user_id",currentUser.id).order("unlocked_at",{ascending:false});
     if(unlockError) throw unlockError;
     const ids = (unlocks || []).map(row => row.movie_id);
-    if(!ids.length){ body.innerHTML = '<p class="dg-account-note">Bado hujanunua movie au michapo. Ukishanunua, vitaonekana hapa na utaweza kuvipakua tena bila kulipa Coins.</p><button class="btn btn-primary" type="button" onclick="dgCloseAccountModal();showPage(&quot;marketPage&quot;)">🎬 Nenda Movies</button>'; return; }
+    if(!ids.length){ body.innerHTML = '<p class="dg-account-note">Bado hujanunua movie au Xvideos. Ukishanunua, vitaonekana hapa na utaweza kuvipakua tena bila kulipa Coins.</p><button class="btn btn-primary" type="button" onclick="dgCloseAccountModal();showPage(&quot;marketPage&quot;)">🎬 Nenda Movies</button>'; return; }
     const {data:movies,error:movieError} = await supabaseClient.from("movie_catalog").select("id,title,category,poster_url,coin_price,source_type,storage_path,is_published").in("id",ids);
     if(movieError) throw movieError;
     const rows = movies || [];
@@ -7964,9 +7964,9 @@ body.light-theme .dg-video-tabs button{background:#fff;color:#25364b;border-colo
     const title=document.getElementById('dgVideoSectionTitle');
     const gridTitle=document.getElementById('dgPaidGridTitle');
     const desc=document.getElementById('dgVideoSectionDescription');
-    if(!games && cat){cat.value=which==='comedy'?'Michapo':'Movie Kali';filterTutorialVideos(document.getElementById('dgVideoSearch')?.value||'');}
-    if(title) title.textContent=which==='comedy'?'Michapo':'Movie Kali';
-    if(gridTitle) gridTitle.textContent=which==='comedy'?'😂 Michapo Zote':'🍿 Movie Kali Zote';
+    if(!games && cat){cat.value=which==='comedy'?'Xvideos':'Movie Kali';filterTutorialVideos(document.getElementById('dgVideoSearch')?.value||'');}
+    if(title) title.textContent=which==='comedy'?'Xvideos':'Movie Kali';
+    if(gridTitle) gridTitle.textContent=which==='comedy'?'😂 Xvideos Zote':'🍿 Movie Kali Zote';
     if(desc) desc.textContent=which==='comedy'?'Vichekesho na video za burudani. Fungua kwa Coins na utazame ndani ya website.':'Movie mpya na zilizotafsiriwa kwa Kiswahili. Fungua kwa Coins na utazame ndani ya website.';
     if(games) loadDgGameTutorials();
   };
