@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Danygama Games - Admin Panel</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--p:#111a2b;--p2:#1a263b;--line:#2b3a55;--txt:#f5f7fb;--muted:#aab6ca;--purple:#7658ff;--green:#16a34a;--red:#dc2626;--orange:#f59e0b}*{box-sizing:border-box}body{margin:0;padding:14px;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}.box{width:100%;max-width:950px;margin:auto}.login-box,.section,.admin-header{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 18px}.login-box{max-width:480px;margin:45px auto;padding:25px}.logo{text-align:center;font-size:27px;font-weight:800;margin-bottom:6px}.subtitle{text-align:center;color:var(--muted);margin:0 0 22px}input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid var(--line);font-size:15px}input,select{background:#1b263a;color:white;outline:none}input:focus,select:focus{border-color:var(--purple)}input::placeholder{color:#91a0b8}input[type=file]{padding:10px}button{background:var(--purple);color:white;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.admin-header{background:linear-gradient(135deg,#192541,#111827)}.header-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-title{font-size:23px;font-weight:800}.admin-email,.muted,.description,.small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.logout{width:auto;min-width:90px;background:#3b465a;margin:0}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:13px 7px;text-align:center}.stat-icon{font-size:23px}.stat-number{font-size:25px;font-weight:bold;margin-top:5px}.stat-label{font-size:11px;color:var(--muted);margin-top:3px}.section-title{font-size:20px;font-weight:bold;margin-bottom:5px}.description{margin-bottom:14px;line-height:1.5}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick-actions button{margin:0}.form-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 4px;color:#dce4f2}.message{font-weight:bold;line-height:1.5;overflow-wrap:anywhere;margin:10px 0 0}.success{color:#4ade80}.error{color:#fca5a5}.warning{color:#fbbf24}.user-card,.coin-order,.game{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:11px;overflow-wrap:anywhere}.user-card{border-left:4px solid var(--purple)}.coin-order.pending{border-left:4px solid var(--orange)}.coin-order.approved{border-left:4px solid var(--green)}.coin-order.rejected{border-left:4px solid var(--red)}.game img{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#0b1220}#preview{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:9px}.game-name,.coin-title{font-size:17px;font-weight:bold;margin-bottom:8px}.game-info,.coin-row,.user-row{font-size:13px;line-height:1.7;color:#d4dbea;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:bold;background:#555}.status.pending{background:var(--orange);color:#171717}.status.approved{background:var(--green)}.status.rejected,.delete{background:var(--red)}.approve{background:var(--green)}.secondary{background:#3b465a}.refresh{background:#263650}.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.action-row button{margin:0}.empty,.loading{padding:18px;text-align:center;background:var(--p2);border-radius:11px;color:var(--muted);margin-top:10px}.search{margin:8px 0 12px}@media(max-width:620px){body{padding:9px}.section{padding:14px}.dashboard{grid-template-columns:repeat(2,1fr)}.admin-title{font-size:19px}.header-top{align-items:flex-start}.logout{min-width:75px;padding:10px}}@media(max-width:360px){.quick-actions,.action-row{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#080d18;--p:#111a2b;--p2:#1a263b;--line:#2b3a55;--txt:#f5f7fb;--muted:#aab6ca;--purple:#7658ff;--green:#16a34a;--red:#dc2626;--orange:#f59e0b}*{box-sizing:border-box}body{margin:0;padding:14px;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}.box{width:100%;max-width:950px;margin:auto}.login-box,.section,.admin-header{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 18px}.login-box{max-width:480px;margin:45px auto;padding:25px}.logo{text-align:center;font-size:27px;font-weight:800;margin-bottom:6px}.subtitle{text-align:center;color:var(--muted);margin:0 0 22px}input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid var(--line);font-size:15px}textarea{background:#1b263a;color:white;outline:none;resize:vertical;font-family:Arial,sans-serif}textarea:focus{border-color:var(--purple)}input,select{background:#1b263a;color:white;outline:none}input:focus,select:focus{border-color:var(--purple)}input::placeholder{color:#91a0b8}input[type=file]{padding:10px}button{background:var(--purple);color:white;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.admin-header{background:linear-gradient(135deg,#192541,#111827)}.header-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-title{font-size:23px;font-weight:800}.admin-email,.muted,.description,.small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.logout{width:auto;min-width:90px;background:#3b465a;margin:0}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:13px 7px;text-align:center}.stat-icon{font-size:23px}.stat-number{font-size:25px;font-weight:bold;margin-top:5px}.stat-label{font-size:11px;color:var(--muted);margin-top:3px}.section-title{font-size:20px;font-weight:bold;margin-bottom:5px}.description{margin-bottom:14px;line-height:1.5}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick-actions button{margin:0}.form-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 4px;color:#dce4f2}.message{font-weight:bold;line-height:1.5;overflow-wrap:anywhere;margin:10px 0 0}.success{color:#4ade80}.error{color:#fca5a5}.warning{color:#fbbf24}.user-card,.coin-order,.game{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:11px;overflow-wrap:anywhere}.user-card{border-left:4px solid var(--purple)}.coin-order.pending{border-left:4px solid var(--orange)}.coin-order.approved{border-left:4px solid var(--green)}.coin-order.rejected{border-left:4px solid var(--red)}.game img{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#0b1220}#preview{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:9px}.game-name,.coin-title{font-size:17px;font-weight:bold;margin-bottom:8px}.game-info,.coin-row,.user-row{font-size:13px;line-height:1.7;color:#d4dbea;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:bold;background:#555}.status.pending{background:var(--orange);color:#171717}.status.approved{background:var(--green)}.status.rejected,.delete{background:var(--red)}.approve{background:var(--green)}.secondary{background:#3b465a}.refresh{background:#263650}.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.action-row button{margin:0}.empty,.loading{padding:18px;text-align:center;background:var(--p2);border-radius:11px;color:var(--muted);margin-top:10px}.search{margin:8px 0 12px}@media(max-width:620px){body{padding:9px}.section{padding:14px}.dashboard{grid-template-columns:repeat(2,1fr)}.admin-title{font-size:19px}.header-top{align-items:flex-start}.logout{min-width:75px;padding:10px}}@media(max-width:360px){.quick-actions,.action-row{grid-template-columns:1fr}}
 </style></head><body><div class="box">
 <section id="login" class="login-box"><div class="logo">🎮 DANYGAMA GAMES</div><p class="subtitle">🔐 Administrator Login</p><label class="form-label" for="email">Email ya Admin</label><input id="email" type="email" autocomplete="username" placeholder="Weka email yako"><label class="form-label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Weka password"><button id="loginButton" onclick="login()">🔐 INGIA ADMIN PANEL</button><p id="loginMessage" class="message" aria-live="polite"></p></section>
 <main id="panel" style="display:none"><header class="admin-header"><div class="header-top"><div><div class="admin-title">👑 DANYGAMA ADMIN</div><div id="adminEmail" class="admin-email">Administrator</div></div><button class="logout" onclick="logout()">LOGOUT</button></div><div class="dashboard"><div class="stat"><div class="stat-icon">👥</div><div id="totalUsers" class="stat-number">0</div><div class="stat-label">REGISTERED USERS</div></div><div class="stat"><div class="stat-icon">🔐</div><div id="loggedUsers" class="stat-number">0</div><div class="stat-label">WALIWAI LOGIN</div></div><div class="stat"><div class="stat-icon">🪙</div><div id="pendingOrders" class="stat-number">0</div><div class="stat-label">PENDING ORDERS</div></div><div class="stat"><div class="stat-icon">🎮</div><div id="totalGames" class="stat-number">0</div><div class="stat-label">GAMES</div></div></div></header>
 <section class="section"><div class="section-title">⚡ Quick Actions</div><div class="description">Bonyeza sehemu unayotaka kufungua.</div><div class="quick-actions"><button onclick="goTo('usersSection')">👥 USERS</button><button onclick="goTo('ordersSection')">🪙 COIN ORDERS</button><button onclick="goTo('addGameSection')">➕ ADD GAME</button><button onclick="goTo('gamesSection')">🎮 GAMES</button><button onclick="goTo('notificationsSection')">🔔 NOTIFICATIONS</button></div></section>
 <section id="usersSection" class="section"><div class="section-title">👥 Registered Users</div><div class="description">Orodha ya akaunti zilizosajiliwa. Taarifa zinasomwa kupitia RPC ya admin.</div><button class="refresh" onclick="loadUsers()">🔄 REFRESH USERS</button><p id="usersMessage" class="message"></p><div id="users"><div class="loading">⏳ Inapakia users...</div></div></section>
 <section id="ordersSection" class="section"><div class="section-title">🪙 Coin Orders</div><div class="description">Kagua malipo ya wateja. Approve tu baada ya kuthibitisha malipo kwenye akaunti yako ya simu.</div><button class="refresh" onclick="loadCoinOrders()">🔄 REFRESH ORDERS</button><p id="coinMessage" class="message"></p><div id="coinOrders"><div class="loading">⏳ Inapakia coin orders...</div></div></section>
-<section id="addGameSection" class="section"><div class="section-title">➕ Ongeza Game Mpya</div><div class="description">Jaza taarifa, chagua aina ya game na picha kisha hifadhi.</div><label class="form-label" for="name">🎮 Jina la Game</label><input id="name" placeholder="Dream League Soccer 2026"><label class="form-label" for="platform">📱 Platform</label><input id="platform" placeholder="Android / PSP / PS3"><label class="form-label" for="size">📦 Ukubwa wa Game</label><input id="size" placeholder="2.5 GB"><label class="form-label" for="category">🗂️ Category</label><input id="category" placeholder="Football / Racing / Action"><label class="form-label" for="accessType">🔓 Aina ya Game</label><select id="accessType"><option value="free">🆓 FREE - Pakua bure</option><option value="premium">👑 PREMIUM - Fungua kwa coins</option></select><label class="form-label" for="imageFile">🖼️ Picha ya Game</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="previewImage(event)"><img id="preview" alt="Game image preview"><label class="form-label" for="downloadUrl">🔗 Download Link</label><input id="downloadUrl" type="url" placeholder="https://..."><button id="saveGameButton" onclick="addGame()">💾 HIFADHI GAME</button><p id="gameMessage" class="message" aria-live="polite"></p><p class="small">Picha iwe chini ya 5MB. Link ya download ianze na https:// au http://.</p></section>
+<section id="addGameSection" class="section"><div class="section-title">➕ Ongeza Game Mpya</div><div class="description">Jaza taarifa, chagua aina ya game na picha kisha hifadhi.</div><label class="form-label" for="name">🎮 Jina la Game</label><input id="name" placeholder="Dream League Soccer 2026"><label class="form-label" for="platform">📱 Platform</label><input id="platform" placeholder="Android / PSP / PS3"><label class="form-label" for="size">📦 Ukubwa wa Game</label><input id="size" placeholder="2.5 GB"><label class="form-label" for="category">🗂️ Category</label><input id="category" placeholder="Football / Racing / Action"><label class="form-label" for="accessType">🔓 Aina ya Game</label><select id="accessType"><option value="free">🆓 FREE - Pakua bure</option><option value="premium">👑 PREMIUM - Fungua kwa coins</option></select>
+<label class="form-label" for="description">📝 Maelezo ya Game</label><textarea id="description" rows="5" placeholder="Elezea game linahusu nini, gameplay, modes na vitu muhimu..."></textarea>
+<label class="form-label" for="trailerUrl">🎬 Gameplay / Trailer Video URL (YouTube)</label><input id="trailerUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<label class="form-label" for="tutorialUrl">🎓 Tutorial Video URL (hiari)</label><input id="tutorialUrl" type="url" placeholder="https://youtu.be/...">
+<label class="form-label" for="installGuide">🛠️ Maelekezo ya Installation</label><textarea id="installGuide" rows="4" placeholder="Hatua za kuinstall na kuanza kucheza..."></textarea>
+<label class="form-label" for="downloadUrl2">🔗 Download Link Part 2 (hiari)</label><input id="downloadUrl2" type="url" placeholder="https://...">
+<label class="form-label" for="downloadUrl3">🔗 Download Link Part 3 (hiari)</label><input id="downloadUrl3" type="url" placeholder="https://...">
+<label class="form-label" for="galleryImages">🖼️ Picha nyingine za game (hiari)</label><textarea id="galleryImages" rows="3" placeholder="Weka image URLs, kila link kwenye mstari wake"></textarea><label class="form-label" for="imageFile">🖼️ Picha ya Game</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="previewImage(event)"><img id="preview" alt="Game image preview"><label class="form-label" for="downloadUrl">🔗 Download Link</label><input id="downloadUrl" type="url" placeholder="https://..."><button id="saveGameButton" onclick="addGame()">💾 HIFADHI GAME</button><p id="gameMessage" class="message" aria-live="polite"></p><p class="small">Picha iwe chini ya 5MB. Link ya download ianze na https:// au http://.</p></section>
 <section id="gamesSection" class="section"><div class="section-title">🎮 Games Zilizopo</div><div class="description">Angalia games, badilisha taarifa au ufute game.</div><input id="gameSearch" class="search" type="search" placeholder="🔎 Tafuta game..." oninput="filterGames()"><button class="refresh" onclick="loadGames()">🔄 REFRESH GAMES</button><div id="games"><div class="loading">⏳ Inapakia games...</div></div></section><section id="notificationsSection" class="section"><div class="section-title">🔔 Tuma Notifications</div><div class="description">Tuma ujumbe kwa wateja ambao wamekubali kupokea notifications za DANYGAMA GAMES. Ruhusa ya kutuma inathibitishwa na Supabase.</div><label class="form-label" for="pushTitle">Kichwa cha notification</label><input id="pushTitle" maxlength="80" placeholder="Mfano: Game mpya imeongezwa!"><label class="form-label" for="pushBody">Ujumbe</label><input id="pushBody" maxlength="180" placeholder="Mfano: Angalia game mpya kwenye website yetu."><label class="form-label" for="pushUrl">Link ya kufungua (hiari)</label><input id="pushUrl" type="url" placeholder="https://gamadany35-hub.github.io/danygama-games/"><button id="sendPushButton" onclick="sendPushNotification()">📣 TUMA NOTIFICATION</button><p id="pushMessage" class="message" aria-live="polite"></p><p class="small">Usitume ujumbe mwingi usiohitajika. Wateja wanaweza kukataa au kuzima notifications kwenye kifaa chao.</p></section><footer class="small" style="text-align:center;padding:15px">🎮 Danygama Games Admin Panel · Administrator Area</footer></main></div>
 <script>
 "use strict";
@@ -76,4 +83,106 @@ async function editGame(id){const g=cachedGames.find(x=>String(x.id)===String(id
 async function deleteGame(id){if(!confirm("Una uhakika unataka kufuta game hii? Kitendo hakiwezi kurudishwa."))return;try{const {error}=await supabaseClient.from("games").delete().eq("id",id);if(error)throw error;alert("✅ Game imefutwa.");await loadGames()}catch(e){alert("❌ Imeshindikana kufuta game: "+friendlyError(e))}}
 async function checkSession(){try{const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(data?.session)await showPanel()}catch(e){showMessage("loginMessage","❌ "+friendlyError(e),"error")}}
 supabaseClient.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){byId("panel").style.display="none";byId("login").style.display="block"}});checkSession();
-</script></body></html>
+</script>
+<script id="danygama-admin-game-upgrade">
+(function(){
+  const $ = id => document.getElementById(id);
+  const value = id => ($(id)?.value || "").trim();
+  const safeUrl = raw => {
+    if(!raw) return "";
+    try { const u = new URL(raw); return ["http:","https:"].includes(u.protocol) ? u.href : ""; }
+    catch(_){ return ""; }
+  };
+  const optionalLinks = ["downloadUrl2","downloadUrl3","trailerUrl","tutorialUrl"];
+  const oldFriendlyError = window.friendlyError;
+  window.friendlyError = function(e){
+    const msg = oldFriendlyError ? oldFriendlyError(e) : (e?.message || String(e));
+    if(/description|trailer_url|tutorial_url|install_guide|gallery_images|download_url_2|download_url_3/i.test(msg))
+      return msg + " — Hakikisha umeendesha SQL migration ya Danygama Game Details kwenye Supabase.";
+    return msg;
+  };
+
+  window.addGame = async function(){
+    const name=value("name"), platform=value("platform"), size=value("size"),
+      category=value("category"), url=safeUrl(value("downloadUrl")),
+      access_type=value("accessType") || "free", file=$("imageFile")?.files?.[0];
+    const description=value("description"), trailer_url=safeUrl(value("trailerUrl")),
+      tutorial_url=safeUrl(value("tutorialUrl")), install_guide=value("installGuide"),
+      download_url_2=safeUrl(value("downloadUrl2")), download_url_3=safeUrl(value("downloadUrl3")),
+      gallery_images=value("galleryImages").split(/\n|,/).map(safeUrl).filter(Boolean);
+    if(!name||!platform||!size||!category||!url||!file){
+      showMessage("gameMessage","⚠️ Jaza jina, platform, size, category, download link na picha ya game.","warning");return;
+    }
+    if(!["free","premium"].includes(access_type)){showMessage("gameMessage","Chagua aina sahihi ya game.","warning");return;}
+    if([value("trailerUrl"),value("tutorialUrl"),value("downloadUrl2"),value("downloadUrl3")].some(x=>x&&!safeUrl(x))){
+      showMessage("gameMessage","⚠️ Hakikisha kila link inaanza na https:// au http://.","warning");return;
+    }
+    if(file.size>5*1024*1024){showMessage("gameMessage","Picha imezidi 5MB.","warning");return;}
+    const button=$("saveGameButton");button.disabled=true;
+    try{
+      showMessage("gameMessage","⏳ Inapakia picha...");
+      const image=await uploadImage(file);
+      showMessage("gameMessage","⏳ Inahifadhi taarifa zote za game...");
+      const record={name,platform,size,category,image,url,access_type,description,trailer_url,tutorial_url,install_guide,
+        download_url_2,download_url_3,gallery_images};
+      const {error}=await supabaseClient.from("games").insert(record);
+      if(error) throw error;
+      showMessage("gameMessage","✅ Game na maelezo yake yote yamehifadhiwa!","success");
+      ["name","platform","size","category","downloadUrl","description","trailerUrl","tutorialUrl","installGuide","downloadUrl2","downloadUrl3","galleryImages"].forEach(id=>{if($(id))$(id).value="";});
+      $("accessType").value="free";$("imageFile").value="";$("preview").removeAttribute("src");$("preview").style.display="none";
+      await loadGames();
+    }catch(e){showMessage("gameMessage","❌ "+friendlyError(e),"error");}
+    finally{button.disabled=false;}
+  };
+
+  window.editGame = async function(id){
+    const g=(cachedGames||[]).find(x=>String(x.id)===String(id)); if(!g)return;
+    const fields=[
+      ["Jina la game", "name"],["Platform","platform"],["Ukubwa / Size","size"],
+      ["Category","category"],["Maelezo ya game","description"],["Gameplay / Trailer URL","trailer_url"],
+      ["Tutorial video URL","tutorial_url"],["Maelekezo ya installation","install_guide"],
+      ["Download link Part 1","url"],["Download link Part 2","download_url_2"],
+      ["Download link Part 3","download_url_3"],["Gallery image URLs (tenganisha kwa comma)","gallery_images"]
+    ];
+    const updates={};
+    for(const [label,key] of fields){
+      const current=Array.isArray(g[key])?g[key].join(", "):(g[key]??"");
+      const next=prompt(label+":",current);
+      if(next===null)return;
+      updates[key]=key==="gallery_images"?next.split(/\n|,/).map(safeUrl).filter(Boolean):next.trim();
+      if(["url","download_url_2","download_url_3","trailer_url","tutorial_url"].includes(key) && next.trim() && !safeUrl(next.trim())){
+        alert("Link si sahihi: "+label+". Tumia https:// au http://.");return;
+      }
+      if(["url","download_url_2","download_url_3","trailer_url","tutorial_url"].includes(key)) updates[key]=safeUrl(next.trim());
+    }
+    const type=prompt("Aina ya game: free au premium",g.access_type||"free");
+    if(type===null)return;
+    if(!["free","premium"].includes(type.trim().toLowerCase())){alert("Aina iwe free au premium.");return;}
+    updates.access_type=type.trim().toLowerCase();
+    if(!updates.name||!updates.platform||!updates.size||!updates.category||!updates.url){alert("Jina, platform, size, category na download link ya kwanza ni lazima.");return;}
+    try{
+      const {error}=await supabaseClient.from("games").update(updates).eq("id",id);
+      if(error)throw error;
+      alert("✅ Taarifa za game zimebadilishwa.");await loadGames();
+    }catch(e){alert("❌ "+friendlyError(e));}
+  };
+
+  // Include metadata in the admin game list so the owner can quickly audit content.
+  const originalRenderGames=window.renderGames;
+  if(typeof originalRenderGames==="function"){
+    window.renderGames=function(games){
+      originalRenderGames(games);
+      const cards=$("games");
+      if(!cards)return;
+      cards.querySelectorAll(".game").forEach((card,i)=>{
+        const game=(games||[])[i];if(!game)return;
+        const meta=document.createElement("div");meta.className="game-info";
+        meta.textContent="🎬 "+(game.trailer_url?"Trailer ipo":"Hakuna trailer")+" · 📝 "+(game.description?"Maelezo yapo":"Maelezo hayajawekwa");
+        card.appendChild(meta);
+      });
+    };
+  }
+})();
+</script>
+
+</body></html>
