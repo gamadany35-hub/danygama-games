@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sw">
 <head>
 
 <meta name="google-adsense-account" content="ca-pub-4695691980422849">
@@ -11,9 +11,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Danygama Games</title>
+<title>Danygama Games &amp; Stories</title>
 
-<meta name="description" content="Danygama Games - Download games, discover updates, marketplace, comments and gaming community.">
+<meta name="description" content="Danygama Games & Stories - Games, simulizi, hadithi, gameplay na jamii ya Danygama.">
 
 <!-- GOOGLE ANALYTICS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QDDJEXQVD"></script>
@@ -1520,7 +1520,7 @@ background:rgba(5,13,24,.98);
 border-top:1px solid #203b55;
 z-index:5000;
 display:grid;
-grid-template-columns:repeat(5,1fr);
+grid-template-columns:repeat(6,1fr);
 padding:5px 4px;
 }
 
@@ -1919,6 +1919,7 @@ Updates
 
 </button>
 
+<button class="side-menu-item" data-menu-page="storiesPage" onclick="menuNavigate('storiesPage');loadStories()"><span class="menu-icon">📚</span><span>Danygama Stories</span></button>
 
 <button
 class="side-menu-item"
@@ -2166,10 +2167,16 @@ onclick="showPage('chatPage')"
 💬 COMMUNITY CHAT
 </button>
 
-</div>
+<button class="btn btn-primary" onclick="showPage('storiesPage');loadStories()">📚 DANYGAMA STORIES</button>
 
 </div>
 
+</div>
+
+<section class="dg-story-home-promo">
+  <div class="dg-story-promo-copy"><span class="dg-story-kicker">NEW · READ & ENJOY</span><h2>📚 DANYGAMA STORIES</h2><p>Simulizi za mapenzi yanayofaa wasomaji, maisha, kutisha, vichekesho na adventure. Soma bure au fungua vipande kwa Coins.</p><button class="btn btn-primary" onclick="showPage('storiesPage');loadStories()">GUNDUA STORIES →</button></div>
+  <div class="dg-story-promo-art" aria-hidden="true">📖✨</div>
+</section>
 
 <!-- DANYGAMA GAMES APK DOWNLOAD -->
 <div class="apk-download-card">
@@ -3288,6 +3295,39 @@ rel="noopener noreferrer"
   <button class="btn btn-primary" onclick="showPage('accountPage')">🪙 NUNUA COINS</button>
 </section>
 
+<!-- DANYGAMA STORIES: PUBLIC READING EXPERIENCE -->
+<section id="storiesPage" class="page">
+  <div class="dg-stories-hero">
+    <div class="dg-story-kicker">DANYGAMA ORIGINALS & COMMUNITY STORIES</div>
+    <h1>📚 DANYGAMA <span>STORIES</span></h1>
+    <p>Hadithi mpya, simulizi za maisha na burudani. Chagua story, soma kipande na uendelee pale ulipoishia.</p>
+    <div class="dg-story-search"><span>⌕</span><input id="dgStorySearch" type="search" placeholder="Tafuta jina la story au mwandishi..." oninput="filterDgStories()"></div>
+  </div>
+  <div class="dg-story-category-row" id="dgStoryCategories">
+    <button class="active" data-category="all" onclick="setDgStoryCategory('all',this)">Zote</button>
+    <button data-category="Mapenzi" onclick="setDgStoryCategory('Mapenzi',this)">❤️ Mapenzi</button>
+    <button data-category="Kutisha" onclick="setDgStoryCategory('Kutisha',this)">👻 Kutisha</button>
+    <button data-category="Maisha" onclick="setDgStoryCategory('Maisha',this)">🌿 Maisha</button>
+    <button data-category="Kuchekesha" onclick="setDgStoryCategory('Kuchekesha',this)">😂 Kuchekesha</button>
+    <button data-category="Kusisimua" onclick="setDgStoryCategory('Kusisimua',this)">🔥 Kusisimua</button>
+    <button data-category="Kuburudisha" onclick="setDgStoryCategory('Kuburudisha',this)">✨ Kuburudisha</button>
+  </div>
+  <div id="dgContinueReading" class="dg-story-full-buy" hidden></div>
+  <div class="dg-story-section-head"><div><h2>🔥 Stories mpya</h2><p>Simulizi zilizochapishwa hivi karibuni</p></div><span id="dgStoryCount">0 Stories</span></div>
+  <div id="dgStoriesGrid" class="dg-stories-grid"><div class="loading">Inapakia stories...</div></div>
+  <div class="dg-story-note">📌 Stories ni kazi za waandishi/wamiliki wake. Heshimu haki za mwandishi na masharti ya matumizi.</div>
+</section>
+
+<section id="storyDetailPage" class="page">
+  <button class="dg-story-back" onclick="showPage('storiesPage')">← Rudi kwenye Stories</button>
+  <div id="dgStoryDetail"><div class="loading">Inapakia story...</div></div>
+</section>
+
+<section id="storyReaderPage" class="page">
+  <button class="dg-story-back" id="dgReaderBack" onclick="showPage('storyDetailPage')">← Rudi kwenye story</button>
+  <article id="dgStoryReader" class="dg-reader-card"><div class="loading">Inafungua kipande...</div></article>
+</section>
+
 <!-- DANYGAMA: LEADERBOARD -->
 <section id="leaderboardPage" class="page">
   <div class="hero"><h1>🏆 <span>LEADERBOARD</span></h1><p>Orodha ya gamers wanaoongoza kwenye jumuiya ya Danygama.</p></div>
@@ -3415,6 +3455,7 @@ onclick="showPage('gamesPage')"
 Games
 </button>
 
+<button class="nav-btn" data-page="storiesPage" onclick="showPage('storiesPage');loadStories()"><span class="icon">📚</span>Stories</button>
 
 <button
 class="nav-btn"
@@ -7896,7 +7937,7 @@ window.openGameDetails=async function(id){
  if(!links.length){box.innerHTML='<div class="empty">⚠️ Download link haijawekwa bado.</div>';}
  else if(!isPremium(game)){box.innerHTML='<div class="unlocked-box">🆓 FREE GAME — Pakua bila kutumia coins.</div>'+links.map((l,i)=>'<a class="download-btn '+l.className+'" href="'+window.escapeHTML(l.url)+'" target="_blank" rel="noopener noreferrer" onclick="trackDownload(\''+window.escapeHTML(game.name||'Game')+'\',\'Part '+(i+1)+'\')">'+l.label+'</a>').join('');}
  else if(!currentUser){box.innerHTML='<div class="unlock-box"><h3>🔐 LOGIN REQUIRED</h3><p>Ingia kwenye akaunti ili kufungua game hii kwa coins.</p><button class="btn btn-primary" onclick="closeGameModal();showPage(\'accountPage\')">LOGIN / REGISTER</button></div>';}
- else{await window.loadCoinBalance();const unlocked=await window.isGameUnlocked(game.id);if(unlocked){window.renderUnlockedDownloads(game,links,box);}else{box.innerHTML='<div class="unlock-box"><h3>👑 PREMIUM GAME LOCKED</h3><div class="unlock-cost">🪙 100 COINS</div><p>Fungua download links zote za game hii. Ukishafungua hutatozwa tena.</p><p>Salio lako: <strong style="color:#ffd21c">'+Number(currentCoins||0)+' Coins</strong></p><button class="btn btn-primary" style="width:100%" onclick="unlockGame(\''+window.escapeHTML(game.id)+'\')">🔓 UNLOCK FOR 100 COINS</button><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeGameModal();showPage(\'accountPage\')">💰 BUY COINS</button></div>';}}
+ else{await loadCoinBalance();const unlocked=await window.isGameUnlocked(game.id);if(unlocked){window.renderUnlockedDownloads(game,links,box);}else{box.innerHTML='<div class="unlock-box"><h3>👑 PREMIUM GAME LOCKED</h3><div class="unlock-cost">🪙 100 COINS</div><p>Fungua download links zote za game hii. Ukishafungua hutatozwa tena.</p><p>Salio lako: <strong style="color:#ffd21c">'+Number(currentCoins||0)+' Coins</strong></p><button class="btn btn-primary" style="width:100%" onclick="unlockGame(\''+window.escapeHTML(game.id)+'\')">🔓 UNLOCK FOR 100 COINS</button><button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="closeGameModal();showPage(\'accountPage\')">💰 BUY COINS</button></div>';}}
  document.getElementById('gameModal').classList.add('show');document.body.style.overflow='hidden';
 };
 // Re-render after initial database fetch, if it completed before this enhancement script loaded.
@@ -8159,7 +8200,7 @@ body.light-theme #dgPushPanel p,body.light-theme #dgPushPanel .dg-push-status{co
       dgSetPushStatus("VAPID PUBLIC KEY haijawekwa.");
       return;
     }
-    if(!window.supabaseClient){
+    if(!supabaseClient){
       dgSetPushStatus("Supabase haijaanza. Refresh website ujaribu tena.");
       return;
     }
@@ -8193,7 +8234,7 @@ body.light-theme #dgPushPanel p,body.light-theme #dgPushPanel .dg-push-status{co
 
       dgSetPushStatus("Inahifadhi kifaa kwenye Supabase...");
       const subscriptionJson = subscription.toJSON();
-      const {error} = await window.supabaseClient
+      const {error} = await supabaseClient
         .from(DG_PUSH_TABLE)
         .insert({subscription: subscriptionJson});
 
@@ -8368,6 +8409,43 @@ button:hover,.btn:hover,.download-btn:hover{filter:brightness(1.06)}
 img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+
+
+<style id="danygama-stories-style">
+.dg-story-home-promo{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 25px;padding:22px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(157,112,255,.35),transparent 34%),linear-gradient(135deg,#17152f,#172b45 65%,#102033);border:1px solid rgba(184,153,255,.25);box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.dg-story-promo-copy{max-width:620px}.dg-story-promo-copy h2{margin:6px 0;color:#fff;font-size:25px}.dg-story-promo-copy p{color:#d2d9e8;line-height:1.65;font-size:14px}.dg-story-promo-art{font-size:76px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));padding:12px}.dg-story-kicker{font-size:10px;letter-spacing:1.6px;font-weight:900;color:#d6baff}
+.dg-stories-hero{padding:25px 20px;border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(130,82,255,.3),transparent 35%),linear-gradient(135deg,#11182b,#1c2542);border:1px solid rgba(175,145,255,.25);color:#fff;margin-bottom:16px}.dg-stories-hero h1{margin:8px 0;font-size:clamp(25px,5vw,38px)}.dg-stories-hero h1 span{color:#c9a8ff}.dg-stories-hero p{color:#cbd4e5;line-height:1.65;max-width:680px;font-size:14px}.dg-story-search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:13px;padding:0 14px;margin-top:18px;color:#172033}.dg-story-search span{font-size:23px}.dg-story-search input{border:0!important;outline:0!important;background:transparent!important;color:#172033!important;width:100%;padding:14px 0!important;margin:0!important;min-width:0}.dg-story-category-row{display:flex;gap:8px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:thin}.dg-story-category-row button{flex:0 0 auto;width:auto;margin:0;padding:10px 13px;border-radius:30px;background:#18243a;border:1px solid #31435e;color:#dce6f5;font-size:12px}.dg-story-category-row button.active{background:#7957ed;border-color:#987cff;color:white}.dg-story-section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:12px 0}.dg-story-section-head h2{margin:0;font-size:20px}.dg-story-section-head p{margin:5px 0 0;color:var(--muted,#9eabc0);font-size:12px}.dg-story-section-head>span{font-size:12px;color:var(--muted,#9eabc0)}.dg-stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.dg-story-card{min-width:0;background:var(--card,#111c2d);border:1px solid var(--border,#263852);border-radius:16px;overflow:hidden;box-shadow:0 7px 22px rgba(0,0,0,.12)}.dg-story-card-cover{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#202c43}.dg-story-card-body{padding:11px}.dg-story-card-title{font-size:14px;line-height:1.35;font-weight:800;margin:0 0 6px;color:var(--text,#fff);overflow-wrap:anywhere}.dg-story-card-desc{font-size:11px;line-height:1.5;color:var(--muted,#aab6ca);min-height:32px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dg-story-card-meta{font-size:10px;color:#b7a2f6;margin:7px 0}.dg-story-open{width:100%;margin:8px 0 0;padding:10px;border-radius:10px;background:#7658ef;color:#fff;font-size:12px}.dg-story-badge{display:inline-flex;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800;background:#263750;color:#dce7f8}.dg-story-badge.premium{background:#473619;color:#ffdf91}.dg-story-detail-hero{display:grid;grid-template-columns:minmax(130px,230px) 1fr;gap:20px;align-items:start;padding:18px;border-radius:20px;background:linear-gradient(145deg,#121d31,#1b2842);border:1px solid #2b3d5a;color:#fff}.dg-story-detail-cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#25334c}.dg-story-detail-copy h1{margin:5px 0 9px;font-size:clamp(22px,4vw,32px)}.dg-story-detail-copy p{line-height:1.75;color:#d1d9e8;font-size:14px;white-space:pre-line}.dg-story-detail-meta{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.dg-story-detail-meta span{font-size:11px;padding:6px 9px;border-radius:20px;background:#293954;color:#e2e9f5}.dg-story-back{width:auto;margin:0 0 14px;padding:10px 14px;background:#263650;color:#fff;border-radius:10px}.dg-story-chapters{margin-top:20px}.dg-story-chapter-row{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0;background:var(--card,#111c2d);border:1px solid var(--border,#293b55);border-radius:13px}.dg-story-chapter-num{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:#273955;font-weight:900}.dg-story-chapter-copy{flex:1;min-width:0}.dg-story-chapter-copy strong{display:block;font-size:13px;overflow-wrap:anywhere}.dg-story-chapter-copy small{display:block;color:var(--muted,#aab6ca);font-size:10px;margin-top:4px}.dg-story-chapter-row button{width:auto;min-width:78px;margin:0;padding:9px 10px;font-size:11px;border-radius:9px}.dg-story-full-buy{margin:14px 0;padding:15px;border-radius:15px;background:linear-gradient(135deg,#392c16,#29213b);border:1px solid #70592a;color:#fff}.dg-story-full-buy button{margin-top:8px}.dg-reader-card{max-width:850px;margin:auto;padding:clamp(18px,4vw,36px);border-radius:20px;background:var(--card,#111c2d);border:1px solid var(--border,#293b55);color:var(--text,#fff);box-shadow:0 12px 34px rgba(0,0,0,.12)}.dg-reader-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9a3fa;font-size:11px}.dg-reader-card h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:16px 0}.dg-reader-content{font-size:16px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text,#f4f6fb);font-family:Georgia,serif}.dg-reader-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.dg-reader-actions button{flex:1;min-width:120px;margin:0}.dg-story-paywall{padding:20px;border-radius:16px;text-align:center;background:#29213b;border:1px solid #7059a0;color:#fff}.dg-story-paywall p{line-height:1.6;color:#d7d0e8}.dg-story-note{font-size:11px;color:var(--muted,#aab6ca);margin:22px 0;line-height:1.6}.dg-story-empty{grid-column:1/-1;padding:25px;text-align:center;background:var(--card,#111c2d);border:1px dashed #53647b;border-radius:15px;color:var(--muted,#aab6ca)}body.light-theme .dg-story-card,body.light-theme .dg-story-chapter-row,body.light-theme .dg-reader-card{background:#fff;color:#172033;border-color:#dbe3ed}body.light-theme .dg-story-card-title,body.light-theme .dg-reader-content{color:#172033}body.light-theme .dg-story-detail-hero{background:#f4f6fb;color:#172033;border-color:#dbe3ed}body.light-theme .dg-story-detail-copy p{color:#475569}body.light-theme .dg-story-chapter-copy small{color:#64748b}body.light-theme .dg-story-chapter-row{border-color:#dbe3ed}body.light-theme .dg-story-chapter-num{background:#e8edf5;color:#172033}
+@media(max-width:560px){.dg-story-home-promo{padding:16px}.dg-story-promo-art{font-size:52px;padding:0}.dg-story-promo-copy h2{font-size:20px}.dg-stories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dg-story-detail-hero{grid-template-columns:105px 1fr;gap:13px;padding:13px}.dg-story-detail-copy p{font-size:12px}.dg-story-chapter-row{gap:8px;padding:10px}.dg-story-chapter-row button{min-width:68px;padding:8px 7px}.dg-reader-content{font-size:15px;line-height:1.9}}
+@media(max-width:360px){.dg-stories-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-story-detail-hero{grid-template-columns:1fr}.dg-story-detail-cover{max-width:155px}}
+</style>
+<script id="danygama-stories-client">
+(function(){
+'use strict';
+const STORY_CATS=['Mapenzi','Kutisha','Maisha','Kuchekesha','Kusisimua','Kuburudisha'];
+let storyCache=[],chapterCatalog=[],activeStoryCategory='all',activeStory=null,activeChapter=null,storyUnlockCache=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString();
+function safeCover(s){return /^https?:\/\//i.test(String(s||''))?String(s):'https://placehold.co/600x800/17243a/ffffff?text=Danygama+Stories';}
+function getStoryUnlock(storyId,chapterId){return storyUnlockCache.some(x=>x.story_id===storyId&&x.unlock_type==='story')||storyUnlockCache.some(x=>x.chapter_id===chapterId&&x.unlock_type==='chapter');}
+async function refreshStoryUnlocks(){storyUnlockCache=[];if(!currentUser)return;const {data,error}=await supabaseClient.from('story_unlocks').select('story_id,chapter_id,unlock_type').eq('user_id',currentUser.id);if(error){console.warn('Story unlock lookup:',error.message);return;}storyUnlockCache=data||[];}
+window.setDgStoryCategory=function(cat,btn){activeStoryCategory=cat;document.querySelectorAll('#dgStoryCategories button').forEach(b=>b.classList.toggle('active',b.dataset.category===cat));window.filterDgStories();};
+window.filterDgStories=function(){const q=($('dgStorySearch')?.value||'').trim().toLowerCase();let favs=[];try{favs=JSON.parse(localStorage.getItem('dg_story_favorites')||'[]')}catch(_){}let list=storyCache.filter(s=>(activeStoryCategory==='all'||(activeStoryCategory==='__favorites'?favs.includes(s.id):s.category===activeStoryCategory))&&(!q||[s.title,s.author_name,s.description].some(v=>String(v||'').toLowerCase().includes(q))));window.renderDgStories(list);};
+window.renderDgStories=function(list){const box=$('dgStoriesGrid');if(!box)return;$('dgStoryCount').textContent=(list||[]).length+' Stories';if(!list?.length){box.innerHTML='<div class="dg-story-empty">📚 Hakuna story iliyopatikana kwa sasa. Rudi tena baada ya muda.</div>';return;}box.innerHTML=list.map(s=>`<article class="dg-story-card"><img class="dg-story-card-cover" src="${esc(safeCover(s.cover_image))}" alt="Cover ya ${esc(s.title)}" loading="lazy"><div class="dg-story-card-body"><h3 class="dg-story-card-title">${esc(s.title)}</h3><div class="dg-story-card-meta">${esc(s.category)} · ${esc(s.author_name||'Danygama Stories')}</div><p class="dg-story-card-desc">${esc(s.description||'Fungua usome simulizi hii.')}</p><span class="dg-story-badge ${s.pricing_mode==='chapter'?'':'premium'}">${s.pricing_mode==='chapter'?'VIPANDE':'COINS · '+(s.pricing_mode==='both'?'CHAGUO 2':'STORY NZIMA')}</span><button class="dg-story-open" onclick="openDgStory('${esc(s.id)}')">SOMA STORY →</button></div></article>`).join('');};
+window.loadStories=async function(){const box=$('dgStoriesGrid');if(box)box.innerHTML='<div class="loading">⏳ Inapakia stories...</div>';try{const {data,error}=await supabaseClient.from('stories').select('id,title,category,author_name,description,content_rating,cover_image,pricing_mode,full_price_coins,status,created_at').eq('status','published').order('created_at',{ascending:false});if(error)throw error;storyCache=data||[];const progress=(()=>{try{return JSON.parse(localStorage.getItem('dg_story_progress')||'null')}catch(_){return null}})();const continueBox=$('dgContinueReading');if(continueBox){const saved=progress&&storyCache.some(x=>x.id===progress.story_id);continueBox.hidden=!saved;if(saved)continueBox.innerHTML=`<strong>▶️ ENDELEA KUSOMA</strong><p>${esc(progress.title||'Story')} · ${esc(progress.chapter_title||('Sehemu '+progress.chapter_number))}</p><button class="btn btn-primary" onclick="continueDgStory()">ENDELEA NILIPOISHIA</button>`;}window.filterDgStories();}catch(e){console.error(e);if(box)box.innerHTML='<div class="dg-story-empty">⚠️ Stories hazijapakiwa. Admin anahitaji kuweka SQL ya DANYGAMA STORIES kwenye Supabase kwanza.<br><small>'+esc(e.message)+'</small></div>';}};
+window.openDgStory=async function(id){let s=storyCache.find(x=>String(x.id)===String(id));if(!s){const {data,error}=await supabaseClient.from('stories').select('*').eq('id',id).eq('status','published').maybeSingle();if(error||!data){showToast?.('Story haijapatikana.');return;}s=data;}activeStory=s;const target=$('dgStoryDetail');if(!target)return;target.innerHTML='<div class="loading">⏳ Inapakia vipande...</div>';showPage('storyDetailPage');try{const {data,error}=await supabaseClient.from('story_chapter_catalog').select('id,story_id,chapter_number,title,access_type,price_coins,is_published').eq('story_id',s.id).eq('is_published',true).order('chapter_number',{ascending:true});if(error)throw error;chapterCatalog=data||[];await refreshStoryUnlocks();const fullUnlocked=storyUnlockCache.some(x=>x.story_id===s.id&&x.unlock_type==='story');const priceMode=s.pricing_mode||'chapter';let fullBuy='';if(['story','both'].includes(priceMode)&&Number(s.full_price_coins)>0&&!fullUnlocked){fullBuy=`<div class="dg-story-full-buy"><strong>🔓 Fungua story nzima</strong><p>Lipa mara moja, soma vipande vyote vya story hii.</p><b>🪙 ${money(s.full_price_coins)} Coins</b><button class="btn btn-primary" onclick="purchaseDgStoryFull('${esc(s.id)}')">FUNGUA STORY NZIMA</button></div>`;}target.innerHTML=`<div class="dg-story-detail-hero"><img class="dg-story-detail-cover" src="${esc(safeCover(s.cover_image))}" alt="${esc(s.title)}"><div class="dg-story-detail-copy"><span class="dg-story-badge">${esc(s.category)}</span><h1>${esc(s.title)}</h1><div class="dg-story-detail-meta"><span>✍️ ${esc(s.author_name||'Danygama Stories')}</span><span>📖 ${chapterCatalog.length} Vipande</span><span>${fullUnlocked?'🔓 Story imefunguliwa':priceMode==='chapter'?'🪙 Lipa kwa kipande':priceMode==='story'?'🪙 Lipa story nzima':'🪙 Chagua malipo'}</span><span>👪 ${s.content_rating==='13_plus'?'13+':'General'}</span></div><p>${esc(s.description||'Hakuna maelezo yaliyowekwa bado.')}</p><div class="dg-reader-actions"><button class="btn btn-dark" onclick="toggleDgStoryFavorite('${esc(s.id)}')">♡ Hifadhi kwenye vipendwa</button><button class="btn btn-dark" onclick="shareDgStory('${esc(s.id)}')">↗ SHARE STORY</button></div></div></div>${fullBuy}<div class="dg-story-chapters"><div class="dg-story-section-head"><div><h2>📚 Vipande vya Story</h2><p>Chagua kipande unachotaka kusoma</p></div><span>${chapterCatalog.length} jumla</span></div><div>${chapterCatalog.map((c,i)=>{const unlocked=fullUnlocked||getStoryUnlock(s.id,c.id)||c.access_type==='free';const free=c.access_type==='free';return `<div class="dg-story-chapter-row"><div class="dg-story-chapter-num">${c.chapter_number}</div><div class="dg-story-chapter-copy"><strong>${esc(c.title||('Sehemu ya '+c.chapter_number))}</strong><small>${free?'BURE':unlocked?'IMEFUNGULIWA':(priceMode==='story'?'Fungua story nzima':'🔒 '+money(c.price_coins)+' Coins')}</small></div><button class="${unlocked?'btn btn-blue':'btn btn-primary'}" onclick="openDgStoryChapter('${esc(c.id)}')">${unlocked?'SOMA':'FUNGUA'}</button></div>`;}).join('')||'<div class="dg-story-empty">Bado hakuna vipande vilivyochapishwa.</div>'}</div></div>`;}catch(e){target.innerHTML='<div class="dg-story-empty">⚠️ Imeshindikana kupakia vipande: '+esc(e.message)+'</div>';}};
+window.continueDgStory=async function(){let p;try{p=JSON.parse(localStorage.getItem('dg_story_progress')||'null')}catch(_){}if(!p)return;await window.openDgStory(p.story_id);if(p.chapter_id)await window.openDgStoryChapter(p.chapter_id);};
+window.shareDgStory=async function(id){const s=storyCache.find(x=>x.id===id)||activeStory;const shareUrl=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:s?.title||'Danygama Stories',text:s?.description||'Soma story kwenye Danygama Stories',url:shareUrl});else if(navigator.clipboard){await navigator.clipboard.writeText(shareUrl);showToast?.('Link ya story imenakiliwa.');}else showToast?.('Copy link ya website kushare story.');}catch(_){} };
+window.toggleDgStoryFavorite=function(id){let ids=[];try{ids=JSON.parse(localStorage.getItem('dg_story_favorites')||'[]')}catch(_){}if(ids.includes(id))ids=ids.filter(x=>x!==id);else ids.push(id);localStorage.setItem('dg_story_favorites',JSON.stringify(ids));showToast?.(ids.includes(id)?'Story imehifadhiwa kwenye vipendwa.':'Story imeondolewa kwenye vipendwa.');};
+function storyPaywall(c){const s=activeStory,mode=s?.pricing_mode||'chapter',chapterAllowed=['chapter','both'].includes(mode),fullAllowed=['story','both'].includes(mode);let buttons='';if(chapterAllowed&&Number(c.price_coins)>0)buttons+=`<button class="btn btn-primary" onclick="purchaseDgStoryChapter('${esc(c.id)}')">🔓 LIPA KIPANDE · ${money(c.price_coins)} COINS</button>`;if(fullAllowed&&Number(s.full_price_coins)>0)buttons+=`<button class="btn btn-dark" onclick="purchaseDgStoryFull('${esc(s.id)}')">📚 FUNGUA STORY NZIMA · ${money(s.full_price_coins)} COINS</button>`;return `<div class="dg-story-paywall"><div style="font-size:38px">🔒</div><h2>Kipande hiki kimefungwa</h2><p>Chagua kulipia kipande hiki pekee au kufungua story nzima. Coins zitakatwa baada ya kuthibitishwa na Supabase.</p>${currentUser?'': '<p>Ingia kwenye akaunti kwanza ili kutumia Coins.</p><button class="btn btn-primary" onclick="showPage(\'accountPage\')">LOGIN / REGISTER</button>'}${currentUser?buttons:''}<button class="btn btn-dark" onclick="showPage(\'storyDetailPage\')">RUDI KWENYE VIPANDE</button></div>`;}
+window.openDgStoryChapter=async function(id){const meta=chapterCatalog.find(x=>String(x.id)===String(id));if(!meta)return;activeChapter=meta;$('dgReaderBack').onclick=()=>showPage('storyDetailPage');const box=$('dgStoryReader');showPage('storyReaderPage');box.innerHTML='<div class="loading">⏳ Inafungua kipande...</div>';try{const {data,error}=await supabaseClient.from('story_chapters').select('id,story_id,chapter_number,title,content,access_type,price_coins,is_published').eq('id',id).maybeSingle();if(error)throw error;if(!data){box.innerHTML=storyPaywall(meta);return;}activeChapter=data;box.innerHTML=`<div class="dg-reader-top"><span>${esc(activeStory?.title||'Danygama Stories')}</span><span>SEHEMU YA ${data.chapter_number}</span></div><h1>${esc(data.title||('Sehemu ya '+data.chapter_number))}</h1><div class="dg-reader-content">${esc(data.content||'')}</div><div class="dg-reader-actions"><button class="btn btn-dark" onclick="showPage('storyDetailPage')">← VIPANDE VYOTE</button><button class="btn btn-primary" onclick="nextDgStoryChapter(1)">KIPANDE KINACHOFUATA →</button></div>`;try{localStorage.setItem('dg_story_progress',JSON.stringify({story_id:activeStory.id,chapter_id:data.id,chapter_number:data.chapter_number,title:activeStory.title,chapter_title:data.title,updated_at:Date.now()}));}catch(_){} }catch(e){console.warn('Chapter content unavailable:',e);box.innerHTML=storyPaywall(meta);}};
+window.nextDgStoryChapter=function(dir){const i=chapterCatalog.findIndex(x=>x.id===activeChapter?.id);const next=chapterCatalog[i+dir];if(next)window.openDgStoryChapter(next.id);else showToast?.('Hakuna kipande kingine kwa sasa.');};
+window.purchaseDgStoryChapter=async function(id){if(!currentUser){showToast?.('Ingia kwanza ili kutumia Coins.');showPage('accountPage');return;}if(!confirm('Unataka kulipia kipande hiki kwa Coins?'))return;try{const {data,error}=await supabaseClient.rpc('purchase_story_chapter',{p_chapter_id:id});if(error)throw error;if(data?.success===false)throw new Error(data.message||'Malipo hayajakamilika.');await loadCoinBalance();await refreshStoryUnlocks();showToast?.('Kipande kimefunguliwa!');await window.openDgStoryChapter(id);}catch(e){showToast?.('Imeshindikana kufungua: '+e.message);}};
+window.purchaseDgStoryFull=async function(id){if(!currentUser){showToast?.('Ingia kwanza ili kutumia Coins.');showPage('accountPage');return;}if(!confirm('Unataka kufungua story nzima kwa Coins?'))return;try{const {data,error}=await supabaseClient.rpc('purchase_story_full',{p_story_id:id});if(error)throw error;if(data?.success===false)throw new Error(data.message||'Malipo hayajakamilika.');await loadCoinBalance();await refreshStoryUnlocks();showToast?.('Story nzima imefunguliwa!');await window.openDgStory(id);}catch(e){showToast?.('Imeshindikana kufungua story: '+e.message);}};
+const oldShowPage=window.showPage;window.showPage=function(id){oldShowPage(id);if(id==='storiesPage'&&!storyCache.length)window.loadStories();};
+window.addEventListener('DOMContentLoaded',()=>{const nav=document.querySelector('.bottom-nav');if(nav)nav.style.setProperty('--dg-nav-items','6');});
+})();
+</script>
 
 </body>
 </html>
